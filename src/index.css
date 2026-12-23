@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #08090B;
+  --color-ink-2: #101216;
+  --color-card: #15181D;
+  --color-fg: #F5F5F5;
+  --color-muted: #A0A4AA;
+  --color-gold: #C5A46D;
+  --color-line: rgba(255, 255, 255, 0.10);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--color-ink); color: var(--color-fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-gold); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes scrollcue { 0% { transform: translateY(0); opacity: 0 } 40% { opacity: 1 } 100% { transform: translateY(14px); opacity: 0 } }
+.scrollcue { animation: scrollcue 2.2s ease-in-out infinite; }
+
+@keyframes heroin { from { transform: scale(1.08) } to { transform: scale(1) } }
+.hero-img { animation: heroin 2.8s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .scrollcue, .hero-img { animation: none; }
+}
